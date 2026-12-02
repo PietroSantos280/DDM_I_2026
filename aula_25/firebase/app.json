@@ -1,7 +1,7 @@
 {
   "expo": {
-    "name": "firebase_app",
-    "slug": "firebase_app",
+    "name": "firebase",
+    "slug": "firebase",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",

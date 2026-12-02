@@ -28,13 +28,3 @@ export default function App() {
     </NavigationContainer>
   );
 }
-// ```[cite: 1, 2]
-
-// ---
-
-// ### ⚠️ Regra de Ouro para o `App.js` não dar erro (Tela Branca)
-// Como você pode ver nos imports acima, o `App.js` procura por arquivos em pastas específicas (`./screens/login/Login`, `./screens/cadastro/Cadastro`, etc.). 
-
-// Para que o aplicativo não quebre, **todos esses arquivos precisam existir fisicamente nas pastas**, mesmo que por enquanto estejam apenas com um código simples.
-
-// Confirme para mim: o seu arquivo `App.js` está exatamente com esse código e as pastas/arquivos das telas (`Login`, `Cadastro`, `Home`, etc.) já estão criados no seu projeto?
