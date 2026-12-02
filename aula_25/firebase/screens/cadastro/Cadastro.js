@@ -1,5 +1,14 @@
-import { Text, View, TextInput, Button, Image, TouchableOpacity, Alert } from 'react-native';
+
 import { useState } from 'react';
+import {
+  Text,
+  View,
+  TextInput,
+  TouchableOpacity,
+  Alert,
+  ScrollView
+} from 'react-native';
+
 import { createUserWithEmailAndPassword } from 'firebase/auth';
 import { doc, setDoc } from 'firebase/firestore';
 import { auth, db } from '../../firebase/firebase';
@@ -12,38 +21,32 @@ export default function Cadastro({ navigation }) {
   const [confirmarSenha, setConfirmarSenha] = useState('');
 
   async function cadastrar() {
-    // Verifica se todos os campos foram preenchidos
     if (!nome || !email || !senha || !confirmarSenha) {
       Alert.alert('Atenção', 'Preencha todos os campos.');
       return;
     }
 
-    // Verifica se as senhas são iguais
     if (senha !== confirmarSenha) {
       Alert.alert('Atenção', 'As senhas não são iguais.');
       return;
     }
 
     try {
-      // Cria o usuário no Firebase Authentication
-      const usuarioCriado = await createUserWithEmailAndPassword(auth, email, senha);
-      
-      // Pega o ID único do usuário
-      const uid = usuarioCriado.user.uid;
-      
-      // Salva os dados do usuário no Firestore
+      const usuarioCriado =
+        await createUserWithEmailAndPassword(auth, email, senha);
+
       await setDoc(
-        doc(db, 'usuarios', uid),
+        doc(db, 'usuarios', usuarioCriado.user.uid),
         {
           nome: nome,
           email: email,
         }
       );
 
-      // Cadastro concluído, volta para o Login
-      navigation.navigate('Login');
+      Alert.alert('Sucesso', 'Sua conta foi criada!');
+      navigation.replace('Home');
+
     } catch (error) {
-      console.log(error);
       if (error.code === 'auth/email-already-in-use') {
         Alert.alert('Erro', 'Este e-mail já está cadastrado.');
       } else if (error.code === 'auth/invalid-email') {
@@ -57,69 +60,77 @@ export default function Cadastro({ navigation }) {
   }
 
   return (
-    <View style={estilos.container}>
-      <Image
-        source={{
-          uri: 'https://reactnative.dev/docs/assets/p_cat1.png',
-        }}
-        style={estilos.imagem}
-      />
-      <Text style={estilos.titulo}>
-        Criar uma conta
+    <ScrollView
+      style={estilos.container}
+      contentContainerStyle={estilos.conteudo}
+      keyboardShouldPersistTaps="handled"
+    >
+      <View style={estilos.logo}>
+        <Text style={estilos.logoIcone}>ア</Text>
+      </View>
+
+      <Text style={estilos.marca}>ANIMEVERSE</Text>
+
+      <Text style={estilos.titulo}>Crie sua conta</Text>
+
+      <Text style={estilos.subtitulo}>
+        Faça parte de uma comunidade apaixonada por animes.
       </Text>
-      <Text style={estilos.texto}>
-        Nome
-      </Text>
+
+      <Text style={estilos.label}>NOME</Text>
       <TextInput
-        placeholder="Digite seu nome"
+        placeholder="Seu nome"
+        placeholderTextColor="#777"
         style={estilos.input}
         value={nome}
         onChangeText={setNome}
       />
-      <Text style={estilos.texto}>
-        E-mail
-      </Text>
+
+      <Text style={estilos.label}>E-MAIL</Text>
       <TextInput
-        placeholder="fulano@hotmail.com"
-        keyboardType="email-address"
-        autoCapitalize="none"
+        placeholder="seuemail@email.com"
+        placeholderTextColor="#777"
         style={estilos.input}
         value={email}
         onChangeText={setEmail}
+        keyboardType="email-address"
+        autoCapitalize="none"
       />
-      <Text style={estilos.texto}>
-        Senha
-      </Text>
+
+      <Text style={estilos.label}>SENHA</Text>
       <TextInput
-        placeholder="Digite sua senha"
-        secureTextEntry={true}
+        placeholder="Crie uma senha"
+        placeholderTextColor="#777"
         style={estilos.input}
         value={senha}
         onChangeText={setSenha}
+        secureTextEntry
       />
-      <Text style={estilos.texto}>
-        Confirmar senha
-      </Text>
+
+      <Text style={estilos.label}>CONFIRMAR SENHA</Text>
       <TextInput
-        placeholder="Digite a senha novamente"
-        secureTextEntry={true}
+        placeholder="Digite novamente"
+        placeholderTextColor="#777"
         style={estilos.input}
         value={confirmarSenha}
         onChangeText={setConfirmarSenha}
+        secureTextEntry
       />
-      <View style={estilos.botao}>
-        <Button
-          title="Cadastrar"
-          onPress={cadastrar}
-        />
-      </View>
+
+      <TouchableOpacity
+        style={estilos.botao}
+        onPress={cadastrar}
+      >
+        <Text style={estilos.textoBotao}>CRIAR MINHA CONTA</Text>
+      </TouchableOpacity>
+
       <TouchableOpacity
         onPress={() => navigation.navigate('Login')}
       >
-        <Text style={estilos.login}>
+        <Text style={estilos.voltar}>
           Já possui uma conta? Entrar
         </Text>
       </TouchableOpacity>
-    </View>
+    </ScrollView>
   );
 }

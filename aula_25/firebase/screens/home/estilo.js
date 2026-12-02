@@ -1,38 +1,98 @@
+
 import { StyleSheet } from 'react-native';
 
 export default StyleSheet.create({
   container: {
     flex: 1,
+    backgroundColor: '#100D18',
     justifyContent: 'center',
-    alignItems: 'center',
-    padding: 20,
-    backgroundColor: '#0A0A12',
+    padding: 25,
   },
-  titulo: {
-    fontSize: 24,
-    fontWeight: '900',
-    marginBottom: 10,
-    color: '#FCEE0A',
-    textTransform: 'uppercase',
-    letterSpacing: 2,
-    textShadowColor: '#FF003C',
-    textShadowOffset: { width: 2, height: 2 },
-    textShadowRadius: 1,
-  },
-  email: {
-    fontSize: 15,
-    color: '#00F0FF',
-    marginBottom: 30,
-    letterSpacing: 1.5,
+
+  logo: {
+    color: '#B98AFF',
+    fontSize: 55,
+    textAlign: 'center',
     fontWeight: 'bold',
   },
-  botaoContainer: {
-    width: '80%',
+
+  titulo: {
+    color: '#FFFFFF',
+    fontSize: 28,
+    fontWeight: 'bold',
+    textAlign: 'center',
+    marginTop: 8,
+  },
+
+  subtitulo: {
+    color: '#A69BB5',
+    fontSize: 13,
+    textAlign: 'center',
+    marginTop: 8,
+    marginBottom: 35,
+  },
+
+  card: {
+    backgroundColor: '#211A2D',
+    borderRadius: 12,
+    padding: 18,
+    marginBottom: 30,
+  },
+
+  label: {
+    color: '#B98AFF',
+    fontSize: 10,
+    fontWeight: 'bold',
+    letterSpacing: 1,
+  },
+
+  email: {
+    color: '#FFFFFF',
+    fontSize: 14,
+    marginTop: 9,
+  },
+
+  secao: {
+    color: '#FFFFFF',
+    fontSize: 17,
+    fontWeight: 'bold',
     marginBottom: 15,
-    backgroundColor: '#FCEE0A',
-    borderRadius: 0,
-    borderRightWidth: 4,
-    borderBottomWidth: 4,
-    borderColor: '#FF003C',
+  },
+
+  botao: {
+    backgroundColor: '#211A2D',
+    borderWidth: 1,
+    borderColor: '#443454',
+    borderRadius: 10,
+    padding: 16,
+    marginBottom: 12,
+  },
+
+  botaoTexto: {
+    color: '#FFFFFF',
+    fontSize: 14,
+    fontWeight: '600',
+    textAlign: 'center',
+  },
+
+  botaoSair: {
+    backgroundColor: '#713B3F',
+    borderRadius: 10,
+    padding: 16,
+    marginTop: 8,
+  },
+
+  textoSair: {
+    color: '#FFFFFF',
+    fontWeight: 'bold',
+    textAlign: 'center',
+  },
+
+  rodape: {
+    color: '#70667C',
+    fontSize: 10,
+    textAlign: 'center',
+    marginTop: 35,
+    letterSpacing: 2,
   },
 });

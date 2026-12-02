@@ -1,5 +1,14 @@
-import { Text, View, TextInput, Button, Image, TouchableOpacity, Alert } from 'react-native';
+
 import { useState, useEffect } from 'react';
+import {
+  Text,
+  View,
+  TextInput,
+  TouchableOpacity,
+  Alert,
+  ScrollView
+} from 'react-native';
+
 import { doc, getDoc, updateDoc } from 'firebase/firestore';
 import { auth, db } from '../../firebase/firebase';
 import estilos from './estilo';
@@ -8,21 +17,20 @@ export default function Editar({ navigation }) {
   const [nome, setNome] = useState('');
   const [loading, setLoading] = useState(true);
 
-  // Carrega os dados atuais do usuário ao abrir a tela
   useEffect(() => {
     async function carregarDados() {
       try {
         const usuarioAtual = auth.currentUser;
+
         if (usuarioAtual) {
           const docRef = doc(db, 'usuarios', usuarioAtual.uid);
           const docSnap = await getDoc(docRef);
-          
+
           if (docSnap.exists()) {
             setNome(docSnap.data().nome || '');
           }
         }
       } catch (error) {
-        console.log(error);
         Alert.alert('Erro', 'Não foi possível carregar os dados.');
       } finally {
         setLoading(false);
@@ -33,66 +41,90 @@ export default function Editar({ navigation }) {
   }, []);
 
   async function atualizarDados() {
-    if (!nome) {
-      Alert.alert('Atenção', 'O campo nome não pode estar vazio.');
+    if (!nome.trim()) {
+      Alert.alert('Atenção', 'Digite seu nome.');
       return;
     }
 
     try {
       const usuarioAtual = auth.currentUser;
+
       if (!usuarioAtual) return;
 
-      // Atualiza o documento do usuário no Firestore
       const docRef = doc(db, 'usuarios', usuarioAtual.uid);
+
       await updateDoc(docRef, {
-        nome: nome,
+        nome: nome.trim(),
       });
 
-      Alert.alert('Sucesso', 'Dados atualizados com sucesso!');
+      Alert.alert('Sucesso', 'Perfil atualizado com sucesso!');
       navigation.goBack();
+
     } catch (error) {
-      console.log(error);
       Alert.alert('Erro', 'Não foi possível atualizar os dados.');
     }
   }
 
   return (
-    <View style={estilos.container}>
-      <Image
-        source={{
-          uri: 'https://reactnative.dev/docs/assets/p_cat1.png',
-        }}
-        style={estilos.imagem}
-      />
-      <Text style={estilos.titulo}>
-        Editar Perfil
-      </Text>
-      
-      <Text style={estilos.texto}>
-        Nome
-      </Text>
-      <TextInput
-        placeholder="Digite seu novo nome"
-        style={estilos.input}
-        value={nome}
-        onChangeText={setNome}
-      />
+    <ScrollView
+      style={estilos.container}
+      contentContainerStyle={estilos.conteudo}
+    >
+      <TouchableOpacity onPress={() => navigation.goBack()}>
+        <Text style={estilos.voltar}>‹ Voltar</Text>
+      </TouchableOpacity>
 
-      <View style={estilos.botao}>
-        <Button
-          title={loading ? "Carregando..." : "Salvar Alterações"}
-          onPress={atualizarDados}
-          disabled={loading}
+      <View style={estilos.icone}>
+        <Text style={estilos.iconeTexto}>✎</Text>
+      </View>
+
+      <Text style={estilos.titulo}>Editar perfil</Text>
+
+      <Text style={estilos.subtitulo}>
+        Atualize suas informações pessoais.
+      </Text>
+
+      <View style={estilos.card}>
+        <Text style={estilos.label}>SEU NOME</Text>
+
+        <TextInput
+          placeholder="Digite seu nome"
+          placeholderTextColor="#777"
+          style={estilos.input}
+          value={nome}
+          onChangeText={setNome}
         />
+
+        <Text style={estilos.label}>E-MAIL</Text>
+
+        <TextInput
+          style={[estilos.input, estilos.inputDesativado]}
+          value={auth.currentUser?.email || ''}
+          editable={false}
+        />
+
+        <Text style={estilos.aviso}>
+          O e-mail não pode ser alterado nesta tela.
+        </Text>
       </View>
 
       <TouchableOpacity
-        onPress={() => navigation.goBack()}
+        style={[
+          estilos.botao,
+          loading && estilos.botaoDesativado
+        ]}
+        onPress={atualizarDados}
+        disabled={loading}
       >
-        <Text style={estilos.voltar}>
-          Voltar para Home
+        <Text style={estilos.botaoTexto}>
+          {loading ? 'CARREGANDO...' : 'SALVAR ALTERAÇÕES'}
         </Text>
       </TouchableOpacity>
-    </View>
+
+      <TouchableOpacity onPress={() => navigation.goBack()}>
+        <Text style={estilos.cancelar}>Cancelar</Text>
+      </TouchableOpacity>
+
+    </ScrollView>
   );
 }

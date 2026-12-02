@@ -1,59 +1,80 @@
-import { Text, View, Button, StyleSheet, Alert } from 'react-native';
-import { auth } from '../../firebase/firebase';
+
+import React from 'react';
+import {
+  View,
+  Text,
+  TouchableOpacity,
+  Alert
+} from 'react-native';
+
 import { signOut } from 'firebase/auth';
-import styles from './estilo';
+import { auth } from '../../firebase/firebase';
+import estilos from './estilo';
 
 export default function Home({ navigation }) {
-  const usuarioAtual = auth.currentUser;
 
-  async function deslogar() {
+  async function sair() {
     try {
       await signOut(auth);
-      // Volta para a tela de Login
       navigation.replace('Login');
     } catch (error) {
-      Alert.alert('Erro', 'Não foi possível terminar a sessão.');
+      Alert.alert('Erro', 'Não foi possível sair.');
     }
   }
 
   return (
-    <View style={styles.container}>
-      <Text style={styles.titulo}>Bem-vindo à Home! 🎉</Text>
-      
-      {usuarioAtual && (
-        <Text style={styles.email}>
-          Logado como: {usuarioAtual.email}
+    <View style={estilos.container}>
+
+      <Text style={estilos.logo}>ア</Text>
+
+      <Text style={estilos.titulo}>AnimeVerse</Text>
+
+      <Text style={estilos.subtitulo}>
+        Bem-vindo ao seu espaço de animes!
+      </Text>
+
+      <View style={estilos.card}>
+        <Text style={estilos.label}>USUÁRIO CONECTADO</Text>
+
+        <Text style={estilos.email}>
+          {auth.currentUser?.email}
         </Text>
-      )}
-
-      <View style={styles.botaoContainer}>
-        <Button 
-          title="Ver Perfil" 
-          onPress={() => navigation.navigate('Perfil')} 
-        />
       </View>
 
-      <View style={styles.botaoContainer}>
-        <Button 
-          title="Editar Dados" 
-          onPress={() => navigation.navigate('Editar')} 
-        />
-      </View>
+      <Text style={estilos.secao}>Menu principal</Text>
 
-      <View style={styles.botaoContainer}>
-        <Button 
-          title="Sobre o App" 
-          onPress={() => navigation.navigate('Sobre')} 
-        />
-      </View>
+      <TouchableOpacity
+        style={estilos.botao}
+        onPress={() => navigation.navigate('Perfil')}
+      >
+        <Text style={estilos.botaoTexto}>Meu perfil</Text>
+      </TouchableOpacity>
 
-      <View style={[styles.botaoContainer, { marginTop: 30 }]}>
-        <Button 
-          title="Sair (Logout)" 
-          color="#ff5c5c" 
-          onPress={deslogar} 
-        />
-      </View>
+      <TouchableOpacity
+        style={estilos.botao}
+        onPress={() => navigation.navigate('Editar')}
+      >
+        <Text style={estilos.botaoTexto}>Editar informações</Text>
+      </TouchableOpacity>
+
+      <TouchableOpacity
+        style={estilos.botao}
+        onPress={() => navigation.navigate('Sobre')}
+      >
+        <Text style={estilos.botaoTexto}>Sobre o aplicativo</Text>
+      </TouchableOpacity>
+
+      <TouchableOpacity
+        style={estilos.botaoSair}
+        onPress={sair}
+      >
+        <Text style={estilos.textoSair}>Sair da conta</Text>
+      </TouchableOpacity>
+
+      <Text style={estilos.rodape}>
+        ANIMEVERSE © 2026
+      </Text>
+
     </View>
   );
 }

@@ -1,5 +1,16 @@
-import { Text, View, TextInput, Button, Image, TouchableOpacity, Alert } from 'react-native';
+
 import { useState } from 'react';
+import {
+  Text,
+  View,
+  TextInput,
+  TouchableOpacity,
+  Alert,
+  KeyboardAvoidingView,
+  Platform,
+  ScrollView
+} from 'react-native';
+
 import { signInWithEmailAndPassword } from 'firebase/auth';
 import { auth } from '../../firebase/firebase';
 import estilos from './estilo';
@@ -9,27 +20,21 @@ export default function Login({ navigation }) {
   const [senha, setSenha] = useState('');
 
   async function fazerLogin() {
-    // Verifica se os campos foram preenchidos
     if (!email || !senha) {
-      Alert.alert('Atenção', 'Digite o e-mail e a senha.');
+      Alert.alert('Atenção', 'Preencha todos os campos.');
       return;
     }
 
     try {
-      // Faz login usando Firebase Authentication
       await signInWithEmailAndPassword(auth, email, senha);
-      // Login realizado com sucesso, redireciona para a Home
-      navigation.navigate('Home');
+      navigation.replace('Home');
     } catch (error) {
-      console.log(error);
       if (
         error.code === 'auth/invalid-credential' ||
         error.code === 'auth/user-not-found' ||
         error.code === 'auth/wrong-password'
       ) {
         Alert.alert('Erro', 'E-mail ou senha incorretos.');
-      } else if (error.code === 'auth/invalid-email') {
-        Alert.alert('Erro', 'Digite um e-mail válido.');
       } else {
         Alert.alert('Erro', 'Não foi possível realizar o login.');
       }
@@ -37,47 +42,67 @@ export default function Login({ navigation }) {
   }
 
   return (
-    <View style={estilos.container}>
-      <Image
-        source={{
-          uri: 'https://reactnative.dev/docs/assets/p_cat1.png',
-        }}
-        style={estilos.imagem}
-      />
-      <Text style={estilos.texto}>
-        Digite o e-mail
-      </Text>
-      <TextInput
-        placeholder="fulano@hotmail.com"
-        style={estilos.input}
-        value={email}
-        onChangeText={setEmail}
-        keyboardType="email-address"
-        autoCapitalize="none"
-      />
-      <Text style={estilos.texto}>
-        Senha
-      </Text>
-      <TextInput
-        placeholder="abc@123"
-        secureTextEntry={true}
-        style={estilos.input}
-        value={senha}
-        onChangeText={setSenha}
-      />
-      <View style={estilos.botao}>
-        <Button
-          title="Entrar"
-          onPress={fazerLogin}
-        />
-      </View>
-      <TouchableOpacity
-        onPress={() => navigation.navigate('Cadastro')}
-      >
-        <Text style={estilos.cadastro}>
-          Não possui uma conta? Cadastre-se
+    <KeyboardAvoidingView
+      style={estilos.container}
+      behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+    >
+      <ScrollView contentContainerStyle={estilos.conteudo}>
+        <View style={estilos.logo}>
+          <Text style={estilos.logoIcone}>ア</Text>
+        </View>
+
+        <Text style={estilos.marca}>ANIMEVERSE</Text>
+
+        <Text style={estilos.titulo}>
+          Bem-vindo de volta!
         </Text>
-      </TouchableOpacity>
-    </View>
+
+        <Text style={estilos.subtitulo}>
+          Entre e continue explorando seu universo de animes.
+        </Text>
+
+        <Text style={estilos.label}>E-MAIL</Text>
+
+        <TextInput
+          placeholder="seuemail@email.com"
+          placeholderTextColor="#777"
+          style={estilos.input}
+          value={email}
+          onChangeText={setEmail}
+          keyboardType="email-address"
+          autoCapitalize="none"
+        />
+
+        <Text style={estilos.label}>SENHA</Text>
+
+        <TextInput
+          placeholder="Digite sua senha"
+          placeholderTextColor="#777"
+          secureTextEntry
+          style={estilos.input}
+          value={senha}
+          onChangeText={setSenha}
+        />
+
+        <TouchableOpacity
+          style={estilos.botao}
+          onPress={fazerLogin}
+        >
+          <Text style={estilos.textoBotao}>ENTRAR NO ANIMEVERSE</Text>
+        </TouchableOpacity>
+
+        <View style={estilos.rodape}>
+          <Text style={estilos.rodapeTexto}>
+            Ainda não possui uma conta?
+          </Text>
+
+          <TouchableOpacity
+            onPress={() => navigation.navigate('Cadastro')}
+          >
+            <Text style={estilos.link}> Criar conta</Text>
+          </TouchableOpacity>
+        </View>
+      </ScrollView>
+    </KeyboardAvoidingView>
   );
 }
